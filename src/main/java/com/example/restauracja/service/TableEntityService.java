@@ -1,31 +1,34 @@
 package com.example.restauracja.service;
 
+import com.example.restauracja.dto.CreateTableDTO;
 import com.example.restauracja.dto.TableEntityDTO;
+import com.example.restauracja.exception.ResourceNotFoundException;
 import com.example.restauracja.mapper.TableEntityMapper;
 import com.example.restauracja.model.TableEntity;
 import com.example.restauracja.model.Waiter;
 import com.example.restauracja.repository.TableEntityRepository;
 import com.example.restauracja.repository.WaiterRepository;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class TableEntityService {
     private final TableEntityRepository tableEntityRepository;
     private final TableEntityMapper tableEntityMapper;
     private final WaiterRepository waiterRepository;
 
-    public TableEntityDTO addTableEntity(TableEntityDTO tableEntityDTO, UUID waiterId) {
-        TableEntity tableEntity = tableEntityMapper.mapToEntity(tableEntityDTO);
-        Waiter waiter = waiterRepository.findById(waiterId)
-                .orElseThrow(() -> new RuntimeException("Waiter not found: " + waiterId));
-        tableEntity.setWaiter(waiter);
+    public TableEntityDTO addTableEntity(CreateTableDTO createTableDTO) {
+        Waiter waiter = waiterRepository.findById(createTableDTO.waiterId())
+                .orElseThrow(() -> new ResourceNotFoundException("Waiter", createTableDTO.waiterId()));
+        TableEntity saved = new TableEntity();
+        saved.setWaiter(waiter);
+        saved.setTableNumber(createTableDTO.tableNumber());
 
-        TableEntity saved = tableEntityRepository.save(tableEntity);
+        tableEntityRepository.save(saved);
         return tableEntityMapper.mapToDTO(saved);
     }
 
@@ -35,7 +38,7 @@ public class TableEntityService {
 
     public TableEntityDTO updateTableEntity(TableEntityDTO tableEntityDTO, UUID id) {
         TableEntity existingTableEntity = tableEntityRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Table not found: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Table", id));
 
         existingTableEntity.setTableNumber(tableEntityDTO.getTableNumber());
 

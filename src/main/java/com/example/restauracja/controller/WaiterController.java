@@ -17,8 +17,8 @@ public class WaiterController {
     private final WaiterService waiterService;
 
     @PostMapping
-    public void addWaiter(@RequestBody WaiterDTO waiterDTO) {
-        waiterService.addWaiter(waiterDTO);
+    public WaiterDTO addWaiter(@RequestBody WaiterDTO waiterDTO) {
+        return waiterService.addWaiter(waiterDTO);
     }
 
     @GetMapping("/page")
@@ -31,8 +31,8 @@ public class WaiterController {
     }
 
     @PutMapping("/{id}")
-    public void updateWaiter(@PathVariable UUID id, @RequestBody WaiterDTO waiterDTO) {
-        waiterService.updateWaiter(waiterDTO, id);
+    public WaiterDTO updateWaiter(@PathVariable UUID id, @RequestBody WaiterDTO waiterDTO) {
+        return waiterService.updateWaiter(waiterDTO, id);
     }
 
     @DeleteMapping("/{id}")

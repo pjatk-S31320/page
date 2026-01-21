@@ -9,9 +9,10 @@ import java.util.List;
 @Mapper(componentModel = "spring", uses = TableEntityMapper.class)
 public interface WaiterMapper {
 
-    WaiterDTO mapToWaiter(Waiter waiter);
+    WaiterDTO mapToWaiterDTO(Waiter waiter);
 
-    Waiter mapToWaiterDTO(WaiterDTO waiterDTO);
+    Waiter mapToWaiter(WaiterDTO waiterDTO);
 
     List<WaiterDTO> mapToWaiterDTO(List<Waiter> waiters);
 }
+

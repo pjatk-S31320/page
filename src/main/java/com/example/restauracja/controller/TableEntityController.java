@@ -1,5 +1,6 @@
 package com.example.restauracja.controller;
 
+import com.example.restauracja.dto.CreateTableDTO;
 import com.example.restauracja.dto.TableEntityDTO;
 import com.example.restauracja.service.TableEntityService;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +11,7 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/entity")
+@RequestMapping("/table")
 public class TableEntityController {
     private final TableEntityService tableEntityService;
 
@@ -21,9 +22,8 @@ public class TableEntityController {
     }
 
     @PostMapping
-    public TableEntityDTO addTable(@RequestParam UUID waiterId,
-                                   @RequestBody TableEntityDTO tableEntityDTO) {
-        return tableEntityService.addTableEntity(tableEntityDTO, waiterId);
+    public TableEntityDTO addTables(@RequestBody CreateTableDTO createTableDTO) {
+        return tableEntityService.addTableEntity(createTableDTO);
     }
 
     @PutMapping("/{id}")
